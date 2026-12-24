@@ -6,11 +6,15 @@ on:
       - "kubernetes/**"
       - ".github/workflows/kubernetes-lint.yml"
 
+permissions:
+  contents: read
+
 jobs:
 
   kubeconform:
 
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
 
@@ -38,6 +42,7 @@ jobs:
   policy:
 
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
 

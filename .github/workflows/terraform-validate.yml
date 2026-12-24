@@ -7,10 +7,14 @@ on:
       - "**/*.tftpl"
       - ".terraform-version"
 
+permissions:
+  contents: read
+
 jobs:
   validate:
 
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     strategy:
       fail-fast: false
