@@ -6,10 +6,14 @@ on:
       - "**/*.tf"
       - "**/*.tfvars"
 
+permissions:
+  contents: read
+
 jobs:
   terraform-fmt:
     name: Terraform fmt
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout

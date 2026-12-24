@@ -6,10 +6,14 @@ on:
       - "**/*.tf"
       - ".tflint.hcl"
 
+permissions:
+  contents: read
+
 jobs:
   tflint:
 
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     strategy:
       fail-fast: false
