@@ -1,0 +1,55 @@
+name: CI gate
+
+# The other workflows only run when certain files change, so none of them can be a required
+# check: a pull request that does not trigger one would wait for it forever. This one always
+# runs. It waits for every other workflow this commit started and fails if any of them failed.
+# After re-running a failed workflow, re-run this one too.
+on:
+  pull_request:
+
+permissions:
+  actions: read # list the workflow runs for this commit
+
+concurrency:
+  group: ci-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: All checks passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Wait for the other workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          START_DELAY: "60" # time for GitHub to register the other runs
+        run: |
+          set -euo pipefail
+          sleep "$START_DELAY"
+          while true; do
+            # The newest run of each other workflow, as "status conclusion name".
+            if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=100" \
+              --jq '.workflow_runs | map(select(.path | startswith(".github/workflows/ci-gate.yml") | not))
+                    | group_by(.workflow_id) | map(max_by(.id))[]
+                    | "\(.status) \(.conclusion // "-") \(.name)"'); then
+              echo "Could not list the runs, trying again."
+              sleep 20
+              continue
+            fi
+
+            failed=$(grep -E '^completed ' <<<"$runs" | grep -vE '^completed (success|skipped|neutral) ' || true)
+            if [ -n "$failed" ]; then
+              echo "$runs"
+              echo "::error::A workflow did not pass: $(cut -d' ' -f3- <<<"$failed" | paste -sd, -)"
+              exit 1
+            fi
+
+            if ! grep -qvE '^(completed |$)' <<<"$runs"; then
+              echo "${runs:-No other workflow applies to this change.}"
+              exit 0
+            fi
+            sleep 20
+          done
