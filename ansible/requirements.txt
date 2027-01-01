@@ -10,8 +10,8 @@ ansible-core>=2.22.1,<2.23
 kubernetes>=37.0.3
 
 # amazon.aws and the aws_ec2 inventory plugin
-boto3>=1.45.5
-botocore>=1.45.2
+boto3>=1.45.9
+botocore>=1.45.9
 
 # kubernetes.core.helm shells out to the helm binary, which is not a Python
 # package: install it separately.
