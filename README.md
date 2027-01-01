@@ -196,7 +196,8 @@ as hardened for your own threat model.
 | Every PR touching AWS | Read-only plan per environment, scoped to that environment's state prefix, posted as one sticky comment |
 | Apply | Manual dispatch against a protected GitHub environment, executing the **saved** plan |
 | Daily | Read-only plan per environment; drift opens an issue, a clean plan closes it |
-| Weekly | tfsec on a schedule, and Dependabot on actions, providers and Python deps |
+| Weekly | tfsec on a schedule |
+| Monthly | Dependabot on providers and Python deps, and twice a year on actions |
 
 The apply role trusts only `repo:<org>/<repo>:environment:aws-<env>`. GitHub only
 issues a token with that subject after the environment's protection rules are
