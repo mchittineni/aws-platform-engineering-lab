@@ -6,13 +6,16 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: semiannually
     commit-message:
       prefix: "ci"
     groups:
       actions:
         patterns:
           - "*"
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # Group ALL Terraform dependency updates into a single PR/commit.
   - package-ecosystem: terraform
@@ -33,7 +36,7 @@ updates:
       - "/modules/observability"
       - "/modules/backup"
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: "deps"
     groups:
@@ -44,6 +47,13 @@ updates:
   - package-ecosystem: pip
     directory: "/ansible"
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      python:
+        patterns:
+          - "*"
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     commit-message:
       prefix: "deps"
