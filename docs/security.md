@@ -226,7 +226,8 @@ data, not the PVC that pointed at it. See
 | Apply | Executes the saved plan file, so the reviewed change is the applied change |
 | Daily | Scheduled read-only plan per environment; drift opens an issue and a clean plan closes it |
 | Weekly | tfsec re-run on a schedule, because a finding can appear when a rule ships rather than when code changes |
-| Weekly | Dependabot on GitHub Actions, Terraform providers and the Python requirements |
+| Monthly | Dependabot on Terraform providers and the Python requirements |
+| Twice a year | Dependabot on GitHub Actions |
 
 `gitleaks`, `actionlint`, `yamllint` and `markdownlint` run through
 `.pre-commit-config.yaml` on a developer machine and are **not** enforced in CI:
